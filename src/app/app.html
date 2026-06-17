@@ -1,0 +1,18 @@
+<app-header />
+<!-- na acao do onSelectUser o pai está na mesma transmissao do filho, quando o filho emitir o evento select, ele vai rodar a propria funcao onSelectUser -->
+<main>
+    <ul id="users">
+        <!-- para cada usuario em lista de usuarios, tracking por IDs , printa uma lista de app-user, onde menciona o objeto user e o cola na tela de acordo com o user selecionado  -->
+        @for (user of users; track user.id){
+        <li>
+            <app-user [user]="user" [selected]="user.id === selectedUserId" (select)="onSelectUser($event)" />
+        </li>
+        }
+    </ul>
+
+    @if (selectedUser) {
+        <app-tasks [userId]="selectedUser.id" [name]="selectedUser.name"/>
+    } @else {
+        <p id="fallback">Select a user to see their tasks!</p>
+    }
+</main>

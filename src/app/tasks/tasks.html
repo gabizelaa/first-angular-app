@@ -1,0 +1,23 @@
+@if (isAddingTask){
+    <app-new-task (cancel)="onCancelAddTask()"/>
+}
+
+<section id="tasks">
+    <header>
+        <h2>{{ name }}'s Tasks</h2>
+        <menu>
+            <button (click)="onStartAddTask()">Add Task</button>
+        </menu>
+    </header>
+
+    <ul>
+        <!-- apenas as tasks selecionadas de cada user por userid -->
+        @for (task of selectedUserTasks; track task.id){
+        <li>
+            <!-- aguarda a chamada no radio "complete" do filho, assim aciona um evento que tera resultado no ts do pai -->
+            <app-task [task]="task" (complete)="onCompleteTask($event)"/>
+        </li>
+        }
+    </ul>
+
+</section>
